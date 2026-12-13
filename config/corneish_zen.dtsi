@@ -20,7 +20,6 @@
         zephyr,flash = &flash0;
         zmk,kscan = &kscan0;
         zmk,display = &epd;
-        zephyr,console = &cdc_acm_uart;
     };
 
     default_transform: keymap_transform_0 {
@@ -75,11 +74,15 @@
     status = "okay";
 };
 
+/*
+ * No USB CDC console is instantiated here on purpose. A "zephyr,cdc-acm-uart"
+ * node becomes its own USB interface, so defining one alongside the Studio
+ * snippet's port gave macOS two identical devfs entries and made the ZMK Studio
+ * device list ambiguous. USB logging is off in corneish_zen.conf anyway; if you
+ * turn it back on, add the node and the zephyr,console chosen entry together.
+ */
 &usbd {
     status = "okay";
-    cdc_acm_uart: cdc_acm_uart {
-        compatible = "zephyr,cdc-acm-uart";
-    };
 };
 
 &flash0 {
